@@ -232,6 +232,9 @@ def profile():
             db.session.commit()
             print(f"Profile updated successfully for user {user.username}: {user.full_name}")
             
+            # Refresh session data to ensure recommendations use updated profile
+            db.session.refresh(user)
+            
             # Force a fresh query to verify the data was saved
             db.session.expunge(user)  # Remove from session
             fresh_user = User.query.get(session['user_id'])  # Get fresh data
@@ -283,7 +286,7 @@ def recommendations():
     print(f"Projects: {user.projects}")
     print(f"=============================")
     
-    recommendations = get_recommendations(user, limit=5)
+    recommendations = get_recommendations(user, limit=15)
     
     return render_template('recommendations.html', 
                          user=user, 
@@ -361,49 +364,43 @@ def upload_resume():
                 # Update user profile with extracted data
                 updated_fields = []
                 
-                # Update full name if found and not already set
-                if profile_data['full_name'] and not user.full_name:
+                # Update full name if found (always update to allow changes)
+                if profile_data['full_name']:
                     user.full_name = profile_data['full_name']
                     updated_fields.append('Full Name')
                 
-                # Update phone if found and not already set
-                if profile_data['phone'] and not user.phone:
+                # Update phone if found (always update to allow changes)
+                if profile_data['phone']:
                     user.phone = profile_data['phone']
                     updated_fields.append('Phone')
                 
-                # Update education level if found and not already set
-                if profile_data['education_level'] and not user.education_level:
+                # Update education level if found (always update to allow changes)
+                if profile_data['education_level']:
                     user.education_level = profile_data['education_level']
                     updated_fields.append('Education Level')
                 
-                # Update stream if found and not already set
-                if profile_data['stream'] and not user.stream:
+                # Update stream if found (always update to allow changes)
+                if profile_data['stream']:
                     user.stream = profile_data['stream']
                     updated_fields.append('Stream')
                 
-                # Update skills (merge with existing)
+                # Update skills (replace with new skills to allow changes)
                 if profile_data['skills']:
-                    existing_skills = json.loads(user.skills) if user.skills else []
-                    all_skills = list(set(existing_skills + profile_data['skills']))
-                    user.skills = json.dumps(all_skills)
+                    user.skills = json.dumps(profile_data['skills'])
                     updated_fields.append(f'{len(profile_data["skills"])} Skills')
                 
-                # Update certifications (merge with existing)
+                # Update certifications (replace with new certifications to allow changes)
                 if profile_data['certifications']:
-                    existing_certs = json.loads(user.certifications) if user.certifications else []
-                    all_certs = list(set(existing_certs + profile_data['certifications']))
-                    user.certifications = json.dumps(all_certs)
+                    user.certifications = json.dumps(profile_data['certifications'])
                     updated_fields.append(f'{len(profile_data["certifications"])} Certifications')
                 
-                # Update projects (merge with existing)
+                # Update projects (replace with new projects to allow changes)
                 if profile_data['projects']:
-                    existing_projects = json.loads(user.projects) if user.projects else []
-                    all_projects = list(set(existing_projects + profile_data['projects']))
-                    user.projects = json.dumps(all_projects)
+                    user.projects = json.dumps(profile_data['projects'])
                     updated_fields.append(f'{len(profile_data["projects"])} Projects')
                 
-                # Update location preference if found and not already set
-                if profile_data['location_preference'] and not user.location_preference:
+                # Update location preference if found (always update to allow changes)
+                if profile_data['location_preference']:
                     user.location_preference = profile_data['location_preference']
                     updated_fields.append('Location Preference')
                 
@@ -413,6 +410,9 @@ def upload_resume():
                 # Commit changes
                 db.session.commit()
                 print(f"Resume data saved for user {user.username}")
+                
+                # Refresh session data to ensure recommendations use updated profile
+                db.session.refresh(user)
                 
                 # Prepare success message
                 if updated_fields:
@@ -512,54 +512,51 @@ def extract_from_text():
     # Update user profile with extracted data
     updated_fields = []
     
-    # Update full name if found and not already set
-    if profile_data['full_name'] and not user.full_name:
+    # Update full name if found (always update to allow changes)
+    if profile_data['full_name']:
         user.full_name = profile_data['full_name']
         updated_fields.append('Full Name')
     
-    # Update phone if found and not already set
-    if profile_data['phone'] and not user.phone:
+    # Update phone if found (always update to allow changes)
+    if profile_data['phone']:
         user.phone = profile_data['phone']
         updated_fields.append('Phone')
     
-    # Update education level if found and not already set
-    if profile_data['education_level'] and not user.education_level:
+    # Update education level if found (always update to allow changes)
+    if profile_data['education_level']:
         user.education_level = profile_data['education_level']
         updated_fields.append('Education Level')
     
-    # Update stream if found and not already set
-    if profile_data['stream'] and not user.stream:
+    # Update stream if found (always update to allow changes)
+    if profile_data['stream']:
         user.stream = profile_data['stream']
         updated_fields.append('Stream')
     
-    # Update skills (merge with existing)
+    # Update skills (replace with new skills to allow changes)
     if profile_data['skills']:
-        existing_skills = json.loads(user.skills) if user.skills else []
-        all_skills = list(set(existing_skills + profile_data['skills']))
-        user.skills = json.dumps(all_skills)
+        user.skills = json.dumps(profile_data['skills'])
         updated_fields.append(f'{len(profile_data["skills"])} Skills')
     
-    # Update certifications (merge with existing)
+    # Update certifications (replace with new certifications to allow changes)
     if profile_data['certifications']:
-        existing_certs = json.loads(user.certifications) if user.certifications else []
-        all_certs = list(set(existing_certs + profile_data['certifications']))
-        user.certifications = json.dumps(all_certs)
+        user.certifications = json.dumps(profile_data['certifications'])
         updated_fields.append(f'{len(profile_data["certifications"])} Certifications')
     
-    # Update projects (merge with existing)
+    # Update projects (replace with new projects to allow changes)
     if profile_data['projects']:
-        existing_projects = json.loads(user.projects) if user.projects else []
-        all_projects = list(set(existing_projects + profile_data['projects']))
-        user.projects = json.dumps(all_projects)
+        user.projects = json.dumps(profile_data['projects'])
         updated_fields.append(f'{len(profile_data["projects"])} Projects')
     
-    # Update location preference if found and not already set
-    if profile_data['location_preference'] and not user.location_preference:
+    # Update location preference if found (always update to allow changes)
+    if profile_data['location_preference']:
         user.location_preference = profile_data['location_preference']
         updated_fields.append('Location Preference')
     
     # Commit changes
     db.session.commit()
+    
+    # Refresh session data to ensure recommendations use updated profile
+    db.session.refresh(user)
     
     # Prepare success message
     if updated_fields:
@@ -712,65 +709,160 @@ def extract_profile_data_from_resume(text):
             profile_data['phone'] = phones[0]
             break
     
-    # Extract Education Level
+    # Extract Education Level - Enhanced detection
     education_keywords = {
-        'phd': ['phd', 'doctor of philosophy', 'doctorate'],
-        'master': ['master', 'mba', 'ms', 'ma', 'mtech', 'mca'],
-        'bachelor': ['bachelor', 'btech', 'bca', 'be', 'bsc', 'ba', 'bcom'],
-        'diploma': ['diploma', 'certificate'],
-        'high school': ['high school', '12th', 'intermediate']
+        'phd': ['phd', 'doctor of philosophy', 'doctorate', 'ph.d', 'ph.d.', 'doctoral'],
+        'master': ['master', 'mba', 'ms', 'ma', 'mtech', 'mca', 'm.sc', 'm.a', 'm.b.a', 'm.s', 'masters'],
+        'bachelor': ['bachelor', 'btech', 'bca', 'be', 'bsc', 'ba', 'bcom', 'b.e', 'b.sc', 'b.a', 'b.com', 'bachelors', 'undergraduate'],
+        'diploma': ['diploma', 'certificate', 'certification'],
+        'high school': ['high school', '12th', 'intermediate', 'hsc', 'ssc', 'secondary', 'higher secondary']
     }
     
-    for level, keywords in education_keywords.items():
-        if any(keyword in text_lower for keyword in keywords):
-            profile_data['education_level'] = level.title()
+    # Look for education patterns more comprehensively
+    education_patterns = [
+        r'(?:degree|qualification|education)[:\s]*(?:in\s+)?([a-zA-Z\s]+(?:bachelor|master|phd|diploma|certificate)[a-zA-Z\s]*)',
+        r'(bachelor|master|phd|diploma|certificate)[\s\w]*(?:in|of|degree)[\s\w]*',
+        r'(b\.?tech|b\.?e|b\.?sc|b\.?a|b\.?com|m\.?tech|m\.?e|m\.?sc|m\.?a|m\.?b\.?a|ph\.?d)[\s\w]*',
+    ]
+    
+    for pattern in education_patterns:
+        matches = re.findall(pattern, text, re.IGNORECASE)
+        for match in matches:
+            match_lower = match.lower()
+            for level, keywords in education_keywords.items():
+                if any(keyword in match_lower for keyword in keywords):
+                    profile_data['education_level'] = level.title()
+                    break
+            if profile_data['education_level']:
+                break
+        if profile_data['education_level']:
             break
     
-    # Extract Stream/Field
+    # Fallback to simple keyword matching if no pattern found
+    if not profile_data['education_level']:
+        for level, keywords in education_keywords.items():
+            if any(keyword in text_lower for keyword in keywords):
+                profile_data['education_level'] = level.title()
+                break
+    
+    # Extract Stream/Field - Enhanced detection
     stream_keywords = {
-        'computer science': ['computer science', 'cs', 'cse', 'computer engineering', 'software engineering'],
-        'electronics': ['electronics', 'ece', 'electronic engineering', 'electrical'],
-        'mechanical': ['mechanical', 'me', 'mechanical engineering'],
-        'civil': ['civil', 'ce', 'civil engineering'],
-        'business': ['business', 'management', 'mba', 'business administration'],
-        'marketing': ['marketing', 'digital marketing', 'marketing management'],
-        'finance': ['finance', 'financial', 'accounting', 'commerce'],
-        'design': ['design', 'graphic design', 'ui/ux', 'visual design'],
-        'data science': ['data science', 'data analytics', 'machine learning', 'ai'],
-        'human resources': ['human resources', 'hr', 'personnel management']
+        'computer science': ['computer science', 'cs', 'cse', 'computer engineering', 'software engineering', 'information technology', 'it', 'computer applications', 'computing'],
+        'electronics': ['electronics', 'ece', 'electronic engineering', 'electrical', 'electrical engineering', 'e&tc', 'electronics and communication'],
+        'mechanical': ['mechanical', 'me', 'mechanical engineering', 'automobile', 'automotive'],
+        'civil': ['civil', 'ce', 'civil engineering', 'construction', 'infrastructure'],
+        'business': ['business', 'management', 'mba', 'business administration', 'business studies', 'commerce'],
+        'marketing': ['marketing', 'digital marketing', 'marketing management', 'advertising', 'brand management'],
+        'finance': ['finance', 'financial', 'accounting', 'commerce', 'banking', 'investment'],
+        'design': ['design', 'graphic design', 'ui/ux', 'visual design', 'interior design', 'fashion design', 'product design'],
+        'data science': ['data science', 'data analytics', 'machine learning', 'ai', 'artificial intelligence', 'data engineering', 'business analytics'],
+        'human resources': ['human resources', 'hr', 'personnel management', 'organizational behavior'],
+        'biotechnology': ['biotechnology', 'bio', 'biotech', 'biomedical', 'life sciences'],
+        'pharmacy': ['pharmacy', 'pharmaceutical', 'pharmacology'],
+        'medicine': ['medicine', 'medical', 'mbbs', 'healthcare'],
+        'law': ['law', 'legal', 'llb', 'jurisprudence'],
+        'psychology': ['psychology', 'counseling', 'behavioral science']
     }
     
-    for stream, keywords in stream_keywords.items():
-        if any(keyword in text_lower for keyword in keywords):
-            profile_data['stream'] = stream.title()
+    # Look for stream patterns more comprehensively
+    stream_patterns = [
+        r'(?:degree|qualification|education)[:\s]*(?:in\s+)?([a-zA-Z\s]+(?:engineering|science|technology|management|commerce|arts)[a-zA-Z\s]*)',
+        r'(bachelor|master)[\s\w]*(?:in|of|degree)[\s\w]*(?:computer|electronics|mechanical|civil|business|marketing|finance|design|data|hr|bio|pharma|medical|law|psychology)[\s\w]*',
+        r'(computer science|electronics|mechanical|civil|business|marketing|finance|design|data science|hr|biotechnology|pharmacy|medicine|law|psychology)[\s\w]*(?:engineering|science|technology|management|commerce|arts)?',
+    ]
+    
+    for pattern in stream_patterns:
+        matches = re.findall(pattern, text, re.IGNORECASE)
+        for match in matches:
+            match_lower = match.lower()
+            for stream, keywords in stream_keywords.items():
+                if any(keyword in match_lower for keyword in keywords):
+                    profile_data['stream'] = stream.title()
+                    break
+            if profile_data['stream']:
+                break
+        if profile_data['stream']:
             break
     
-    # Extract Skills
+    # Fallback to simple keyword matching if no pattern found
+    if not profile_data['stream']:
+        for stream, keywords in stream_keywords.items():
+            if any(keyword in text_lower for keyword in keywords):
+                profile_data['stream'] = stream.title()
+                break
+    
+    # Extract Skills - Enhanced detection
     technical_skills = [
-        'python', 'java', 'javascript', 'html', 'css', 'react', 'angular', 'vue',
-        'node.js', 'express', 'django', 'flask', 'spring', 'mysql', 'postgresql',
-        'mongodb', 'redis', 'aws', 'azure', 'docker', 'kubernetes', 'git',
-        'machine learning', 'data science', 'artificial intelligence', 'ai',
-        'android', 'ios', 'flutter', 'react native', 'xamarin',
-        'photoshop', 'illustrator', 'figma', 'sketch', 'adobe',
-        'excel', 'powerpoint', 'word', 'office', 'google analytics',
-        'seo', 'sem', 'digital marketing', 'social media', 'content writing',
-        'project management', 'agile', 'scrum', 'tensorflow', 'scikit-learn',
-        'pandas', 'numpy', 'c++', 'c#', 'php', 'ruby', 'go', 'rust',
-        'linux', 'windows', 'macos', 'android studio', 'xcode'
+        # Programming Languages
+        'python', 'java', 'javascript', 'typescript', 'c++', 'c#', 'php', 'ruby', 'go', 'rust', 'kotlin', 'swift', 'scala', 'r', 'matlab',
+        # Web Technologies
+        'html', 'css', 'react', 'angular', 'vue', 'node.js', 'express', 'django', 'flask', 'spring', 'laravel', 'symfony', 'jquery', 'bootstrap',
+        # Databases
+        'mysql', 'postgresql', 'mongodb', 'redis', 'sqlite', 'oracle', 'sql server', 'cassandra', 'elasticsearch',
+        # Cloud & DevOps
+        'aws', 'azure', 'google cloud', 'docker', 'kubernetes', 'jenkins', 'git', 'github', 'gitlab', 'ci/cd', 'terraform',
+        # Data Science & AI
+        'machine learning', 'data science', 'artificial intelligence', 'ai', 'deep learning', 'tensorflow', 'pytorch', 'scikit-learn', 'pandas', 'numpy', 'matplotlib', 'seaborn',
+        # Mobile Development
+        'android', 'ios', 'flutter', 'react native', 'xamarin', 'ionic', 'cordova',
+        # Design Tools
+        'photoshop', 'illustrator', 'figma', 'sketch', 'adobe', 'canva', 'invision', 'zeplin',
+        # Office & Productivity
+        'excel', 'powerpoint', 'word', 'office', 'google analytics', 'tableau', 'power bi',
+        # Marketing & SEO
+        'seo', 'sem', 'digital marketing', 'social media', 'content writing', 'google ads', 'facebook ads',
+        # Project Management
+        'project management', 'agile', 'scrum', 'kanban', 'jira', 'confluence', 'trello', 'asana',
+        # Operating Systems
+        'linux', 'windows', 'macos', 'ubuntu', 'centos', 'debian',
+        # Other Technical Skills
+        'api', 'rest', 'graphql', 'microservices', 'blockchain', 'cybersecurity', 'penetration testing', 'network security'
     ]
     
     soft_skills = [
-        'leadership', 'communication', 'teamwork', 'problem solving',
-        'time management', 'creativity', 'adaptability', 'critical thinking',
-        'analytical', 'research', 'presentation', 'negotiation', 'mentoring',
-        'collaboration', 'innovation', 'decision making', 'conflict resolution'
+        'leadership', 'communication', 'teamwork', 'problem solving', 'time management', 'creativity', 'adaptability', 
+        'critical thinking', 'analytical', 'research', 'presentation', 'negotiation', 'mentoring', 'collaboration', 
+        'innovation', 'decision making', 'conflict resolution', 'emotional intelligence', 'customer service', 'sales'
     ]
     
+    # Enhanced skill extraction using multiple patterns
     found_skills = []
+    
+    # Pattern 1: Direct keyword matching
     for skill in technical_skills + soft_skills:
         if skill in text_lower:
             found_skills.append(skill.title())
+    
+    # Pattern 2: Skills section extraction
+    skills_patterns = [
+        r'(?:skills|technical skills|technologies|tools|technologies used)[:\s]*([^.]*)',
+        r'(?:programming languages|languages)[:\s]*([^.]*)',
+        r'(?:software|tools|platforms)[:\s]*([^.]*)',
+    ]
+    
+    for pattern in skills_patterns:
+        matches = re.findall(pattern, text, re.IGNORECASE | re.DOTALL)
+        for match in matches:
+            # Split by common delimiters
+            skill_candidates = re.split(r'[,;|\n•\-\*]', match)
+            for candidate in skill_candidates:
+                candidate = candidate.strip().lower()
+                if len(candidate) > 2 and len(candidate) < 50:
+                    # Check if it matches any known skill
+                    for skill in technical_skills + soft_skills:
+                        if skill in candidate or candidate in skill:
+                            found_skills.append(skill.title())
+    
+    # Pattern 3: Bullet point or list extraction
+    lines = text.split('\n')
+    for line in lines:
+        line = line.strip()
+        if line.startswith(('•', '-', '*', '◦')) or re.match(r'^\d+\.', line):
+            line_clean = re.sub(r'^[•\-\*\d\.\s]+', '', line).strip().lower()
+            if len(line_clean) > 2 and len(line_clean) < 50:
+                for skill in technical_skills + soft_skills:
+                    if skill in line_clean or line_clean in skill:
+                        found_skills.append(skill.title())
     
     profile_data['skills'] = list(set(found_skills))
     

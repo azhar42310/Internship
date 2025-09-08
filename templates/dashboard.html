@@ -34,39 +34,39 @@
             </h3>
         </div>
         
-        <div class="col-md-4 mb-3">
-            <div class="card h-100 text-center">
-                <div class="card-body">
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card h-100 text-center mobile-card">
+                <div class="card-body d-flex flex-column">
                     <i class="fas fa-user-edit feature-icon text-primary"></i>
                     <h5 class="card-title">Complete Profile</h5>
-                    <p class="card-text">Update your skills, education, and preferences for better recommendations.</p>
-                    <a href="{{ url_for('profile') }}" class="btn btn-primary">
+                    <p class="card-text flex-grow-1">Update your skills, education, and preferences for better recommendations.</p>
+                    <a href="{{ url_for('profile') }}" class="btn btn-primary btn-mobile">
                         <i class="fas fa-edit me-1"></i>Update Profile
                     </a>
                 </div>
             </div>
         </div>
         
-        <div class="col-md-4 mb-3">
-            <div class="card h-100 text-center">
-                <div class="card-body">
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card h-100 text-center mobile-card">
+                <div class="card-body d-flex flex-column">
                     <i class="fas fa-lightbulb feature-icon text-warning"></i>
                     <h5 class="card-title">Get Recommendations</h5>
-                    <p class="card-text">View personalized internship recommendations based on your profile.</p>
-                    <a href="{{ url_for('recommendations') }}" class="btn btn-warning">
+                    <p class="card-text flex-grow-1">View personalized internship recommendations based on your profile.</p>
+                    <a href="{{ url_for('recommendations') }}" class="btn btn-warning btn-mobile">
                         <i class="fas fa-search me-1"></i>View Recommendations
                     </a>
                 </div>
             </div>
         </div>
         
-        <div class="col-md-4 mb-3">
-            <div class="card h-100 text-center">
-                <div class="card-body">
+        <div class="col-lg-4 col-md-6 mb-3">
+            <div class="card h-100 text-center mobile-card">
+                <div class="card-body d-flex flex-column">
                     <i class="fas fa-file-upload feature-icon text-success"></i>
                     <h5 class="card-title">Upload Resume</h5>
-                    <p class="card-text">Upload your resume for automatic skill extraction and profile enhancement.</p>
-                    <a href="{{ url_for('profile') }}" class="btn btn-success">
+                    <p class="card-text flex-grow-1">Upload your resume for automatic skill extraction and profile enhancement.</p>
+                    <a href="{{ url_for('profile') }}" class="btn btn-success btn-mobile">
                         <i class="fas fa-upload me-1"></i>Upload Resume
                     </a>
                 </div>
@@ -82,41 +82,51 @@
             </h3>
         </div>
         
-        <div class="col-md-6">
-            <div class="card">
+        <div class="col-lg-6 col-md-12 mb-3">
+            <div class="card mobile-card">
                 <div class="card-body">
                     <h5 class="card-title">
                         <i class="fas fa-info-circle me-2"></i>Profile Information
                     </h5>
                     <div class="row">
-                        <div class="col-6">
-                            <p class="mb-1"><strong>Name:</strong></p>
-                            <p class="mb-1"><strong>Email:</strong></p>
-                            <p class="mb-1"><strong>Education:</strong></p>
-                            <p class="mb-1"><strong>Stream:</strong></p>
-                            <p class="mb-1"><strong>Location:</strong></p>
+                        <div class="col-sm-6 col-12">
+                            <div class="profile-info-item">
+                                <strong>Name:</strong>
+                                <span class="text-muted d-block">{{ user.full_name or 'Not set' }}</span>
+                            </div>
+                            <div class="profile-info-item">
+                                <strong>Email:</strong>
+                                <span class="text-muted d-block">{{ user.email }}</span>
+                            </div>
+                            <div class="profile-info-item">
+                                <strong>Education:</strong>
+                                <span class="text-muted d-block">{{ user.education_level or 'Not set' }}</span>
+                            </div>
                         </div>
-                        <div class="col-6">
-                            <p class="mb-1 text-muted">{{ user.full_name or 'Not set' }}</p>
-                            <p class="mb-1 text-muted">{{ user.email }}</p>
-                            <p class="mb-1 text-muted">{{ user.education_level or 'Not set' }}</p>
-                            <p class="mb-1 text-muted">{{ user.stream or 'Not set' }}</p>
-                            <p class="mb-1 text-muted">{{ user.location_preference or 'Not set' }}</p>
+                        <div class="col-sm-6 col-12">
+                            <div class="profile-info-item">
+                                <strong>Stream:</strong>
+                                <span class="text-muted d-block">{{ user.stream or 'Not set' }}</span>
+                            </div>
+                            <div class="profile-info-item">
+                                <strong>Location:</strong>
+                                <span class="text-muted d-block">{{ user.location_preference or 'Not set' }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
         
-        <div class="col-md-6">
-            <div class="card">
+        <div class="col-lg-6 col-md-12 mb-3">
+            <div class="card mobile-card">
                 <div class="card-body">
                     <h5 class="card-title">
                         <i class="fas fa-cogs me-2"></i>Skills & Interests
                     </h5>
                     {% if user.skills %}
                         <p class="mb-2"><strong>Skills:</strong></p>
-                        <div class="mb-3">
+                        <div class="mb-3 skills-container">
                             {% for skill in (user.skills|from_json if user.skills else []) %}
                                 <span class="skill-tag">{{ skill }}</span>
                             {% endfor %}
@@ -125,7 +135,7 @@
                     
                     {% if user.certifications %}
                         <p class="mb-2"><strong>Certifications:</strong></p>
-                        <div class="mb-3">
+                        <div class="mb-3 certifications-container">
                             {% for cert in (user.certifications|from_json if user.certifications else []) %}
                                 <span class="badge bg-warning text-dark me-1 mb-1">
                                     <i class="fas fa-certificate me-1"></i>{{ cert }}
@@ -136,7 +146,7 @@
                     
                     {% if not user.skills and not user.certifications %}
                         <p class="text-muted">No skills or certifications added yet.</p>
-                        <a href="{{ url_for('profile') }}" class="btn btn-sm btn-primary">
+                        <a href="{{ url_for('profile') }}" class="btn btn-sm btn-primary btn-mobile">
                             <i class="fas fa-plus me-1"></i>Add Skills
                         </a>
                     {% endif %}
@@ -185,6 +195,118 @@
 
 .timeline-item:last-child {
     border-bottom: none;
+}
+
+/* Mobile-specific styles */
+.mobile-card {
+    transition: all 0.3s ease;
+}
+
+.mobile-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.btn-mobile {
+    min-height: 44px;
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.profile-info-item {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.profile-info-item:last-child {
+    border-bottom: none;
+}
+
+.skills-container,
+.certifications-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    background-color: #3498db;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin: 2px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .mobile-card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn-mobile {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .profile-info-item {
+        margin-bottom: 0.75rem;
+    }
+    
+    .skills-container,
+    .certifications-container {
+        justify-content: center;
+    }
+    
+    .skill-tag {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+    
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .card-title {
+        font-size: 1.1rem;
+    }
+    
+    .card-text {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .col-lg-4,
+    .col-lg-6 {
+        margin-bottom: 1rem;
+    }
+    
+    .skills-container,
+    .certifications-container {
+        justify-content: flex-start;
+    }
+    
+    .skill-tag {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+    }
+    
+    .btn-mobile {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
 }
 </style>
 {% endblock %}

@@ -16,8 +16,8 @@
     {% if recommendations %}
         <div class="row">
             {% for internship in recommendations %}
-            <div class="col-lg-6 mb-4">
-                <div class="card internship-card h-100">
+            <div class="col-lg-6 col-md-12 mb-4">
+                <div class="card internship-card mobile-card h-100">
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-start mb-3">
                             <h5 class="card-title mb-0">{{ internship.title }}</h5>
@@ -29,13 +29,13 @@
                         </div>
                         
                         <div class="row mb-3">
-                            <div class="col-6">
+                            <div class="col-6 col-sm-6">
                                 <small class="text-muted">
                                     <i class="fas fa-map-marker-alt me-1"></i>
                                     {{ internship.location }}
                                 </small>
                             </div>
-                            <div class="col-6">
+                            <div class="col-6 col-sm-6">
                                 <small class="text-muted">
                                     <i class="fas fa-clock me-1"></i>
                                     {{ internship.duration }}
@@ -55,9 +55,11 @@
                             <h6 class="mb-2">
                                 <i class="fas fa-cogs me-1"></i>Required Skills:
                             </h6>
-                            {% for skill in internship.skills_required.split(',') %}
-                                <span class="skill-tag">{{ skill.strip() }}</span>
-                            {% endfor %}
+                            <div class="skills-container">
+                                {% for skill in internship.skills_required.split(',') %}
+                                    <span class="skill-tag">{{ skill.strip() }}</span>
+                                {% endfor %}
+                            </div>
                         </div>
                         {% endif %}
                         
@@ -68,18 +70,18 @@
                             <p class="small text-muted">{{ internship.who_can_apply[:100] }}...</p>
                         </div>
                         
-                        <div class="d-flex justify-content-between align-items-center">
+                        <div class="d-flex justify-content-between align-items-center mobile-action-bar">
                             <small class="text-muted">
                                 <i class="fas fa-calendar me-1"></i>
                                 Apply by: {{ internship.apply_by }}
                             </small>
-                            <div class="btn-group" role="group">
+                            <div class="btn-group mobile-btn-group" role="group">
                                 <a href="{{ url_for('internship_detail', internship_id=internship.id) }}" 
-                                   class="btn btn-outline-primary btn-sm">
+                                   class="btn btn-outline-primary btn-sm btn-mobile">
                                     <i class="fas fa-eye me-1"></i>View Details
                                 </a>
                                 <a href="{{ url_for('apply_internship', internship_id=internship.id) }}" 
-                                   class="btn btn-primary btn-sm">
+                                   class="btn btn-primary btn-sm btn-mobile">
                                     <i class="fas fa-paper-plane me-1"></i>Apply Now
                                 </a>
                             </div>
@@ -99,11 +101,11 @@
                             <i class="fas fa-search me-2"></i>Want to Explore More Opportunities?
                         </h5>
                         <p class="card-text">Browse through all available internships and find the perfect match for your career goals</p>
-                        <div class="d-flex gap-3 justify-content-center">
-                            <a href="{{ url_for('all_internships') }}" class="btn btn-light btn-lg">
+                        <div class="d-flex gap-3 justify-content-center mobile-button-group">
+                            <a href="{{ url_for('all_internships') }}" class="btn btn-light btn-lg btn-mobile">
                                 <i class="fas fa-list me-2"></i>View All Internships
                             </a>
-                            <a href="{{ url_for('profile') }}" class="btn btn-outline-light btn-lg">
+                            <a href="{{ url_for('profile') }}" class="btn btn-outline-light btn-lg btn-mobile">
                                 <i class="fas fa-user-edit me-2"></i>Update Profile
                             </a>
                         </div>
@@ -141,11 +143,11 @@
                             We couldn't find any matching internships based on your current profile. 
                             Please complete your profile with skills and preferences to get better recommendations.
                         </p>
-                        <div class="d-flex gap-3 justify-content-center">
-                            <a href="{{ url_for('profile') }}" class="btn btn-primary btn-lg">
+                        <div class="d-flex gap-3 justify-content-center mobile-button-group">
+                            <a href="{{ url_for('profile') }}" class="btn btn-primary btn-lg btn-mobile">
                                 <i class="fas fa-user-edit me-2"></i>Complete Profile
                             </a>
-                            <button class="btn btn-outline-primary btn-lg" onclick="refreshRecommendations()">
+                            <button class="btn btn-outline-primary btn-lg btn-mobile" onclick="refreshRecommendations()">
                                 <i class="fas fa-sync-alt me-2"></i>Try Again
                             </button>
                         </div>
@@ -163,8 +165,8 @@
             </h3>
         </div>
         
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
+        <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <div class="card mobile-card h-100">
                 <div class="card-body text-center">
                     <i class="fas fa-cogs feature-icon text-primary"></i>
                     <h5 class="card-title">Add More Skills</h5>
@@ -173,8 +175,8 @@
             </div>
         </div>
         
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
+        <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <div class="card mobile-card h-100">
                 <div class="card-body text-center">
                     <i class="fas fa-map-marker-alt feature-icon text-success"></i>
                     <h5 class="card-title">Set Location Preference</h5>
@@ -183,8 +185,8 @@
             </div>
         </div>
         
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
+        <div class="col-lg-4 col-md-6 col-12 mb-3">
+            <div class="card mobile-card h-100">
                 <div class="card-body text-center">
                     <i class="fas fa-certificate feature-icon text-warning"></i>
                     <h5 class="card-title">Include Certifications</h5>
@@ -195,6 +197,203 @@
     </div>
 </div>
 {% endblock %}
+
+<style>
+/* Mobile-specific styles for recommendations page */
+.mobile-card {
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.mobile-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.btn-mobile {
+    min-height: 44px;
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    background-color: #3498db;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin: 2px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.skill-tag:hover {
+    background-color: #2980b9;
+    transform: scale(1.05);
+}
+
+.mobile-action-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+}
+
+.mobile-btn-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .mobile-card {
+        margin-bottom: 1rem;
+    }
+    
+    .btn-mobile {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .mobile-btn-group {
+        flex-direction: column;
+    }
+    
+    .mobile-btn-group .btn-mobile {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+    
+    .mobile-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .mobile-action-bar .btn-group {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .mobile-button-group {
+        flex-direction: column;
+    }
+    
+    .mobile-button-group .btn-mobile {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+    
+    .skills-container {
+        justify-content: center;
+    }
+    
+    .skill-tag {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+    
+    .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .card-title {
+        font-size: 1.1rem;
+    }
+    
+    .card-text {
+        font-size: 0.9rem;
+    }
+    
+    .stipend-tag {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 576px) {
+    .col-lg-4,
+    .col-lg-6 {
+        margin-bottom: 1rem;
+    }
+    
+    .skills-container {
+        justify-content: flex-start;
+    }
+    
+    .skill-tag {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+    }
+    
+    .btn-mobile {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+    
+    .mobile-btn-group .btn-mobile {
+        font-size: 0.85rem;
+    }
+    
+    .mobile-button-group .btn-mobile {
+        font-size: 0.85rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .mobile-card:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .btn-mobile:hover {
+        transform: none;
+    }
+    
+    .skill-tag:hover {
+        transform: none;
+        background-color: #3498db;
+    }
+}
+
+/* Landscape mobile optimization */
+@media (max-width: 768px) and (orientation: landscape) {
+    .btn-mobile {
+        padding: 10px 20px;
+    }
+    
+    .mobile-action-bar {
+        flex-direction: row;
+        align-items: center;
+    }
+    
+    .mobile-btn-group {
+        flex-direction: row;
+        width: auto;
+    }
+}
+</style>
 
 {% block scripts %}
 <script>

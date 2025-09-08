@@ -13,8 +13,8 @@
     </div>
     
     <div class="row">
-        <div class="col-lg-8">
-            <div class="card">
+        <div class="col-lg-8 col-md-12">
+            <div class="card mobile-card">
                 <div class="card-body p-4">
                     <form method="POST">
                         <!-- Personal Information -->
@@ -23,15 +23,15 @@
                         </h4>
                         
                         <div class="row">
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-6 col-12 mb-3">
                                 <label for="full_name" class="form-label">Full Name</label>
-                                <input type="text" class="form-control" id="full_name" name="full_name" 
+                                <input type="text" class="form-control mobile-input" id="full_name" name="full_name" 
                                        value="{{ user.full_name or '' }}" placeholder="Enter your full name">
                             </div>
                             
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-6 col-12 mb-3">
                                 <label for="phone" class="form-label">Phone Number</label>
-                                <input type="tel" class="form-control" id="phone" name="phone" 
+                                <input type="tel" class="form-control mobile-input" id="phone" name="phone" 
                                        value="{{ user.phone or '' }}" placeholder="Enter your phone number">
                             </div>
                         </div>
@@ -43,31 +43,32 @@
                         </h4>
                         
                         <div class="row">
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-6 col-12 mb-3">
                                 <label for="education_level" class="form-label">Education Level</label>
-                                <select class="form-control" id="education_level" name="education_level">
+                                <select class="form-control mobile-input" id="education_level" name="education_level">
                                     <option value="">Select education level</option>
                                     <option value="High School" {{ 'selected' if user.education_level == 'High School' else '' }}>High School</option>
                                     <option value="Diploma" {{ 'selected' if user.education_level == 'Diploma' else '' }}>Diploma</option>
-                                    <option value="Bachelor's Degree" {{ 'selected' if user.education_level == 'Bachelor\'s Degree' else '' }}>Bachelor's Degree</option>
-                                    <option value="Master's Degree" {{ 'selected' if user.education_level == 'Master\'s Degree' else '' }}>Master's Degree</option>
+                                    <option value="Bachelor" {{ 'selected' if user.education_level == 'Bachelor' else '' }}>Bachelor's Degree</option>
+                                    <option value="Master" {{ 'selected' if user.education_level == 'Master' else '' }}>Master's Degree</option>
                                     <option value="PhD" {{ 'selected' if user.education_level == 'PhD' else '' }}>PhD</option>
                                 </select>
                             </div>
                             
-                            <div class="col-md-6 mb-3">
+                            <div class="col-md-6 col-12 mb-3">
                                 <label for="stream" class="form-label">Stream/Field</label>
-                                <select class="form-control" id="stream" name="stream">
+                                <select class="form-control mobile-input" id="stream" name="stream">
                                     <option value="">Select your stream</option>
                                     <option value="Computer Science" {{ 'selected' if user.stream == 'Computer Science' else '' }}>Computer Science</option>
                                     <option value="Electronics" {{ 'selected' if user.stream == 'Electronics' else '' }}>Electronics</option>
                                     <option value="Mechanical" {{ 'selected' if user.stream == 'Mechanical' else '' }}>Mechanical</option>
                                     <option value="Civil" {{ 'selected' if user.stream == 'Civil' else '' }}>Civil</option>
-                                    <option value="Business Administration" {{ 'selected' if user.stream == 'Business Administration' else '' }}>Business Administration</option>
+                                    <option value="Business" {{ 'selected' if user.stream == 'Business' else '' }}>Business Administration</option>
                                     <option value="Marketing" {{ 'selected' if user.stream == 'Marketing' else '' }}>Marketing</option>
                                     <option value="Finance" {{ 'selected' if user.stream == 'Finance' else '' }}>Finance</option>
                                     <option value="Human Resources" {{ 'selected' if user.stream == 'Human Resources' else '' }}>Human Resources</option>
                                     <option value="Design" {{ 'selected' if user.stream == 'Design' else '' }}>Design</option>
+                                    <option value="Data Science" {{ 'selected' if user.stream == 'Data Science' else '' }}>Data Science</option>
                                     <option value="Other" {{ 'selected' if user.stream == 'Other' else '' }}>Other</option>
                                 </select>
                             </div>
@@ -81,7 +82,7 @@
                         
                         <div class="mb-3">
                             <label for="skills" class="form-label">Technical & Soft Skills</label>
-                            <input type="text" class="form-control" id="skills" name="skills" 
+                            <input type="text" class="form-control mobile-input" id="skills" name="skills" 
                                    value="{{ (user.skills|from_json|join(', ')) if user.skills else '' }}" 
                                    placeholder="e.g., Python, Java, Communication, Leadership">
                             <div class="form-text">Separate multiple skills with commas</div>
@@ -92,7 +93,7 @@
                             <label for="certifications" class="form-label">
                                 <i class="fas fa-certificate me-2"></i>Certifications & Licenses
                             </label>
-                            <input type="text" class="form-control" id="certifications" name="certifications" 
+                            <input type="text" class="form-control mobile-input" id="certifications" name="certifications" 
                                    value="{{ (user.certifications|from_json|join(', ')) if user.certifications else '' }}" 
                                    placeholder="e.g., AWS Certified Solutions Architect, Google Analytics Certified, Microsoft Office Specialist, PMP Certification">
                             <div class="form-text">
@@ -104,7 +105,7 @@
                         <!-- Projects -->
                         <div class="mb-3">
                             <label for="projects" class="form-label">Projects</label>
-                            <input type="text" class="form-control" id="projects" name="projects" 
+                            <input type="text" class="form-control mobile-input" id="projects" name="projects" 
                                    value="{{ (user.projects|from_json|join(', ')) if user.projects else '' }}" 
                                    placeholder="e.g., E-commerce Website, Mobile App, Data Analysis Project">
                             <div class="form-text">Separate multiple projects with commas</div>
@@ -118,7 +119,7 @@
                         
                         <div class="mb-3">
                             <label for="location_preference" class="form-label">Preferred Location</label>
-                            <select class="form-control" id="location_preference" name="location_preference">
+                            <select class="form-control mobile-input" id="location_preference" name="location_preference">
                                 <option value="">Select preferred location</option>
                                 <option value="Work From Home" {{ 'selected' if user.location_preference == 'Work From Home' else '' }}>Work From Home</option>
                                 <option value="Delhi" {{ 'selected' if user.location_preference == 'Delhi' else '' }}>Delhi</option>
@@ -143,10 +144,10 @@
                         <!-- File Upload -->
                         <div class="mb-3">
                             <label for="resume" class="form-label">Upload Resume (PDF/DOCX)</label>
-                            <div class="input-group">
-                                <input type="file" class="form-control" id="resume" name="resume" 
+                            <div class="input-group mobile-input-group">
+                                <input type="file" class="form-control mobile-input" id="resume" name="resume" 
                                        accept=".pdf,.docx,.doc">
-                                <button class="btn btn-success" type="button" onclick="uploadResume()">
+                                <button class="btn btn-success btn-mobile" type="button" onclick="uploadResume()">
                                     <i class="fas fa-upload me-1"></i>Upload & Extract Skills
                                 </button>
                             </div>
@@ -161,16 +162,16 @@
                             <label for="resume_text" class="form-label">
                                 <i class="fas fa-paste me-2"></i>Or Paste Resume Text Here
                             </label>
-                            <textarea class="form-control" id="resume_text" name="resume_text" rows="6" 
+                            <textarea class="form-control mobile-input" id="resume_text" name="resume_text" rows="6" 
                                       placeholder="Paste your complete resume text here to automatically extract all profile information..."></textarea>
                             <div class="form-text">
                                 <strong>What will be extracted:</strong> Name, Phone, Email, Education, Stream, Skills, Certifications, Projects, Location
                             </div>
-                            <div class="mt-2">
-                                <button type="button" class="btn btn-primary" onclick="extractAllProfileData()">
+                            <div class="mt-2 mobile-button-group">
+                                <button type="button" class="btn btn-primary btn-mobile" onclick="extractAllProfileData()">
                                     <i class="fas fa-magic me-1"></i>Extract All Profile Data
                                 </button>
-                                <button type="button" class="btn btn-outline-primary ms-2" onclick="extractSkillsFromText()">
+                                <button type="button" class="btn btn-outline-primary btn-mobile ms-2" onclick="extractSkillsFromText()">
                                     <i class="fas fa-cogs me-1"></i>Extract Skills Only
                                 </button>
                             </div>
@@ -185,7 +186,7 @@
                         
                         <!-- Submit Button -->
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
-                            <button type="submit" class="btn btn-primary btn-lg">
+                            <button type="submit" class="btn btn-primary btn-lg btn-mobile">
                                 <i class="fas fa-save me-2"></i>Update Profile
                             </button>
                         </div>
@@ -195,8 +196,8 @@
         </div>
         
         <!-- Profile Tips -->
-        <div class="col-lg-4">
-            <div class="card">
+        <div class="col-lg-4 col-md-12">
+            <div class="card mobile-card">
                 <div class="card-body">
                     <h5 class="card-title">
                         <i class="fas fa-lightbulb me-2"></i>Profile Tips
@@ -226,7 +227,7 @@
                 </div>
             </div>
             
-            <div class="card mt-3">
+            <div class="card mobile-card mt-3">
                 <div class="card-body">
                     <h5 class="card-title">
                         <i class="fas fa-chart-line me-2"></i>Profile Completion
@@ -369,4 +370,148 @@ function extractSkillsFromText() {
     }
 }
 </script>
+
+<style>
+/* Mobile-specific styles for profile page */
+.mobile-card {
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.mobile-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.mobile-input {
+    min-height: 44px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.mobile-input:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.btn-mobile {
+    min-height: 44px;
+    padding: 12px 20px;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.mobile-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mobile-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .mobile-input-group {
+        flex-direction: column;
+    }
+    
+    .mobile-input-group .btn-mobile {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+    
+    .mobile-button-group {
+        flex-direction: column;
+    }
+    
+    .mobile-button-group .btn-mobile {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+    
+    .btn-mobile {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+    
+    .card-body {
+        padding: 1.5rem;
+    }
+    
+    .form-text {
+        font-size: 0.85rem;
+    }
+    
+    .card-title {
+        font-size: 1.1rem;
+    }
+    
+    h4 {
+        font-size: 1.2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .mobile-input {
+        font-size: 16px;
+        padding: 15px;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .btn-mobile {
+        font-size: 0.9rem;
+        padding: 10px 15px;
+    }
+    
+    .form-text {
+        font-size: 0.8rem;
+    }
+    
+    .mobile-button-group .btn-mobile {
+        font-size: 0.85rem;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .mobile-card:hover {
+        transform: none;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .btn-mobile:hover {
+        transform: none;
+    }
+    
+    .mobile-input:focus {
+        transform: none;
+    }
+}
+
+/* Landscape mobile optimization */
+@media (max-width: 768px) and (orientation: landscape) {
+    .mobile-input {
+        padding: 10px 15px;
+    }
+    
+    .btn-mobile {
+        padding: 10px 20px;
+    }
+}
+</style>
 {% endblock %}
